@@ -1,0 +1,7 @@
+$ python run.py 
+structure reference AP and ROC AUC (0.782, 0.8798)
+{"id": 17, "type": "PushEvent", "created_at": "2024-01-02T04:55:00Z", "repo_id": 7, "actor_id": 92, "commits": [{"event_id": 17, "ordinal": 0, "created_at": "2024-01-02T04:55:00Z"}, {"event_id": 17, "ordinal": 1, "created_at": "2024-01-02T04:55:00Z"}]}
+
+$ python run.py --allow children child_text
+nested reference AP and ROC AUC (0.7873, 0.8828)
+{"id": 17, "type": "PushEvent", "created_at": "2024-01-02T04:55:00Z", "repo_id": 7, "actor_id": 92, "commits": [{"event_id": 17, "ordinal": 0, "created_at": "2024-01-02T04:55:00Z", "length": 15}, {"event_id": 17, "ordinal": 1, "created_at": "2024-01-02T04:55:00Z", "length": 6}]}
