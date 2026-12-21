@@ -52,3 +52,18 @@ python run.py --nested "$SRC/results/tabpfn_rel_nested.json"
 Run `python check.py` from the repository root with Python 3.12. This checks the decision logic with bundled inputs without making model calls.
 
 The [interactive demo](https://himanshu748.github.io/tabpfn-workshop/schema/) is hosted in the shared gallery. This repository contains the standalone project extracted from [the original folder](https://github.com/himanshu748/tabpfn-workshop/tree/main/schema).
+
+## Direct TabPFN-Rel experiment
+
+Compare full nesting to events only on exactly matching timestamps, repository keys and labels. A paired repository bootstrap gives a 95% interval for the AP gain at this anchor. It does not measure uncertainty across time. Both views require permission to process child records. Do not run on restricted inputs.
+
+`python live_rel.py` runs a synthetic logic check with NumPy and scikit-learn. For hosted execution use the pinned checkout above and the upstream authentication instructions. From this project run the following only if you want to send public GH Archive data and spend Prior Labs credits.
+
+```bash
+DRIVER="$PWD/live_rel.py"
+(cd "$SRC" && uv sync && bash scripts/download_data.sh && \
+ uv run python scripts/prepare_gharchive.py && uv run python scripts/make_ablation.py && \
+ uv run python "$DRIVER" --allow-hosted-nested)
+```
+
+The bundled metrics are from the earlier benchmark. The new per-entity analysis requires a fresh fit and has only been exercised on synthetic predictions here.
